@@ -448,6 +448,144 @@
       color: #6b7280;
       margin-top: 2px;
     }
+
+    .proposal-nav,
+    .proposal-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .proposal-nav {
+      background: var(--giiker-yellow);
+      border: 1px solid var(--giiker-yellow-dark);
+    }
+
+    .proposal-nav:hover { background: #ffe36b; }
+
+    .proposal-download {
+      background: var(--card);
+      border: 1px solid #dedad0;
+    }
+
+    .proposal-download:hover { background: #fff8dc; }
+
+    .proposal-nav:focus-visible,
+    .proposal-download:focus-visible,
+    .proposal-table-scroll:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .proposal {
+      grid-column: 1 / -1;
+      min-width: 0;
+      scroll-margin-top: 20px;
+      padding: clamp(18px, 4vw, 38px);
+      background: var(--card);
+      border-top: 6px solid var(--giiker-yellow);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+      color: #252528;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .proposal-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px 20px;
+    }
+
+    .proposal-heading > div { flex: 1 1 32rem; min-width: 0; }
+
+    .proposal-heading h2 {
+      margin: 0;
+      max-width: 24em;
+      font-size: clamp(23px, 3.2vw, 32px);
+      line-height: 1.28;
+      letter-spacing: 0.01em;
+    }
+
+    .proposal .proposal-byline {
+      margin: 7px 0 0;
+      color: #605c54;
+      font-size: 13px;
+    }
+
+    .proposal .proposal-context {
+      margin: 24px 0 0;
+      padding: 12px 16px;
+      border-left: 3px solid var(--giiker-yellow);
+      border-radius: 0 8px 8px 0;
+      background: #fff8dd;
+      color: #4e4839;
+      font-size: 13px;
+    }
+
+    .proposal-section {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid #eae5d9;
+    }
+
+    .proposal h3 {
+      margin: 0 0 12px;
+      font-size: clamp(18px, 2.8vw, 23px);
+      line-height: 1.4;
+    }
+
+    .proposal h4 { margin: 20px 0 8px; font-size: 16px; }
+    .proposal p { margin: 0 0 12px; }
+    .proposal ul,
+    .proposal ol { margin: 0; padding-left: 1.25em; }
+    .proposal li + li { margin-top: 8px; }
+    .proposal ul > li::marker { color: #986700; }
+
+    .proposal-table-scroll {
+      max-width: 100%;
+      overflow-x: auto;
+      border: 1px solid #eae5d9;
+      border-radius: 12px;
+    }
+
+    .proposal-table {
+      width: 100%;
+      min-width: 42rem;
+      border-collapse: collapse;
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .proposal-table th,
+    .proposal-table td { padding: 12px; vertical-align: top; }
+    .proposal-table thead { background: #272622; color: #fff; }
+    .proposal-table tbody tr + tr { border-top: 1px solid #eae5d9; }
+    .proposal-table tbody th { width: 17%; background: #f7f5ef; }
+    .proposal-table tbody td:first-of-type { width: 34%; }
+    .proposal-table p:last-child { margin-bottom: 0; }
+    .proposal .proposal-table-hint { display: none; }
+
+    @media (max-width: 760px) {
+      .proposal .proposal-table-hint {
+        display: block;
+        margin-bottom: 6px;
+        color: #605c54;
+        font-size: 13px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -459,6 +597,7 @@
         <p class="subtitle">硬件架构模拟：32位低功耗MCU + 11×11 LED点阵 + 机械棘轮旋钮 + 物理三段静音拨片</p>
       </div>
     </div>
+    <a class="proposal-nav" href="#proposal">查看提案 <span aria-hidden="true">↓</span></a>
   </header>
 
   <main class="main-grid">
@@ -565,6 +704,68 @@
         </div>
       </div>
     </section>
+
+    <article id="proposal" class="proposal" aria-labelledby="proposal-title" tabindex="-1">
+      <div class="proposal-heading">
+        <div>
+          <h2 id="proposal-title">计客（GiiKER）爆款 VOC 拆解与「智能家居×情绪价值」新品概念提案</h2>
+          <p class="proposal-byline">求职者：代婷（投递岗位：深圳·硬件产品经理）</p>
+        </div>
+        <a class="proposal-download" href="./proposal.docx" download="计客爆款VOC拆解与桌面新品提案.docx">下载 Word</a>
+      </div>
+      <p class="proposal-context"><strong>信息来源与严谨性说明：</strong>本报告中标为【事实】的内容来自可核实的公开渠道综述，包括 Amazon 商品评价综述（Super Slide 约 4.7/5 星及数千条评价汇总、Tic-Tac-Toe Bolt 买家反馈汇总）、海外独立测评（YouTube、60secondstoyreview、maketecheasier、garegear、thetabletopfamily）、国内平台反馈综述（什么值得买、抖音及产品公开说明）；未做全量爬虫抓取，不虚构具体差评条数或占比。【推断】为产品归因判断，【待验证假设】需通过用户访谈与手板打样验证。</p>
+      <section class="proposal-section">
+        <h3>一、计客爆款基因与公开 VOC（用户声音）拆解</h3>
+        <h4>1. 业务底座与深圳岗位信号</h4>
+        <ul>
+          <li><strong>【事实】</strong><strong>市场基盘：</strong>计客以“经典玩法 + 轻科技重构 + 去屏化”打造出多款海内外爆款。Super Slide 全球累计销量数百万台（Amazon 长期约 4.7/5 星）；Tic-Tac-Toe Bolt 国内首月销量破 10 万件；Super Decoder 入选美国《The Toy Insider》2025 节日礼品指南。</li>
+          <li><strong>【事实】</strong><strong>深圳岗位信号：</strong>本次深圳南山科技园招聘的硬件产品经理 JD 明确要求负责“智能家居、益智与游戏产品规划、定义以及落地商业化”，标签同时包含「智能硬件」「消费电子」「情绪价值」「趣味性」。</li>
+          <li><strong>【推断】</strong><strong>战略意图：</strong>计客在售产品目前仍以纯益智玩具为主，但深圳团队将“智能家居”与“情绪价值”前置，说明团队正在探索把计客成熟的机械/磁吸手感、LED 点阵交互与轻游戏化能力，延伸至成人及学生桌面等更高频的家居陪伴场景。</li>
+        </ul>
+        <h4>2. 两款核心爆款的公开负向反馈（VOC）归纳</h4>
+        <p class="proposal-table-hint">可横向滑动查看完整表格。</p>
+        <div class="proposal-table-scroll" role="region" aria-label="两款爆款的用户反馈对比" tabindex="0">
+          <table class="proposal-table">
+            <thead><tr><th scope="col">产品</th><th scope="col">公开渠道高频负向反馈【事实】</th><th scope="col">PM 归因分析【推断】</th><th scope="col">低成本微调方向（控 BOM）</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">超级华容道<br>(Super Slide)</th>
+                <td><ol><li>音量无法调节/无一键静音：默认提示音偏响且通关音效重复，静音需记组合键长按。</li><li>依赖 2 节 AA 干电池：部分买家希望改为 Type-C 直充，闲置易有漏液风险。</li><li>中间步数无识别与划痕：仅出口处感应通关，面板易刮花，散落棋子易丢失。</li><li>通关后易吃灰：高阶难度卡关或通关后缺少日常复用理由。</li></ol></td>
+                <td><p>为极致控本与续航，牺牲了独立物理静音键与锂电；当产品从儿童房带入通勤、餐厅、办公桌面时，“声音不可控”直接劝退使用，而纯解谜缺乏高频触发点。</p></td>
+                <td><ol><li>增设独立物理静音拨片（纯灯光提示）。</li><li>面板做微磨砂防刮处理，增加一体式防丢槽。</li><li>桌面新品直接转向 Type-C 充电 + 日常高频工具属性。</li></ol></td>
+              </tr>
+              <tr>
+                <th scope="row">超级井字棋<br>(Tic-Tac-Toe Bolt)</th>
+                <td><ol><li>无限模式记忆负担：第 4 子落下时第 1 子消失，部分休闲玩家和儿童易因记混顺序而产生挫败感。</li><li>按键反馈与音效单一：部分买家反馈格子按压感应灵敏度一般，音效单一无法调小。</li><li>耐玩度与性价比争议：新鲜感过后玩法深度有限，部分消费者觉得溢价偏高。</li></ol></td>
+                <td><p>“三消井字棋”规则在短视频 3 秒即可种草，但纯娱乐电子桌游天然存在新鲜感衰减曲线；若无日常刚需载体，易变成一次性礼品。</p></td>
+                <td><ol><li>增加“即将消失棋子微弱呼吸闪烁”预提醒，降低脑力负担。</li><li>将轻益智游戏寄生于高频桌面工具（如计时、提醒）之上。</li></ol></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="proposal-section">
+        <h3>二、产品提案 ——「GiiKER FocusPop」桌面情绪益智钟</h3>
+        <p><strong>核心定位：</strong>一款“伪装成高颜值桌面专注时钟的每日微益智伴侣”。外层切入年轻人的桌面美学与防手机分心（去屏化）高频刚需，内核复用计客最擅长的机械棘轮手感 + 11×11 LED 点阵交互 + 轻量解谜，用日常高频工具彻底解决益智硬件“通关吃灰”的难题。</p>
+        <h4>1. 核心功能与交互闭环（极简 3 模式）</h4>
+        <ul>
+          <li><strong>模式一｜专注番茄钟（高频工具底座）：</strong>拧动机身正面机械棘轮旋钮快速切换 5 / 15 / 25 / 45 分钟，拍一下顶部计客黄硅胶大按钮即刻开始。专注期间点阵屏仅亮起柔和呼吸进度与眯眼像素表情，避免手机消息干扰；完成后播放烟花动画并解锁 1 局微解谜奖励。</li>
+          <li><strong>模式二｜桌面情绪伴侣（待机态情绪价值）：</strong>日常作为桌面时钟/摆件运行，展示打盹、眨眼、看时间等动态像素表情；轻拍机身触发爱心颜文字与轻震动反馈，缓解工位枯燥感。</li>
+          <li><strong>模式三｜每日点阵微益智（计客基因复用）：</strong>专注完成后解锁 30–60 秒的轻量像素小游戏（如点阵反应力打地鼠、迷你记忆闪烁或每日一关微型棋局），形成“专注→即时正反馈→解压”的日常心流闭环。</li>
+          <li><strong>直接回应 VOC 的 3 项硬核微调：</strong>① 机身侧面增加独立物理三段静音拨片（纯静音闪烁 / 轻柔音 / 趣味音）；② 标配 Type-C 可充锂电；③ 保留去屏化点阵与机械盲操，不堆砌高功耗彩屏。</li>
+        </ul>
+        <h4>2. 工程克制与商业化测算【待验证假设】</h4>
+        <ul>
+          <li><strong>【待验证假设】</strong><strong>硬件方案与 BOM 控本思路：</strong>复用计客成熟供应链，不盲目上高算力芯片或彩屏。主控采用国产低功耗 32 位 MCU（V2 可选低功耗 BLE SoC）+ 11×11 双色 LED 点阵矩阵 + 机械编码旋钮 + 微动大按键 + 线性马达/蜂鸣器 + 800mAh 锂电 + ABS/PC 晒纹外壳。按首批 5,000–10,000 台量产估算（待供应链核价），整机出厂成本目标控制在 ¥48 – ¥58。</li>
+          <li><strong>【待验证假设】</strong><strong>定价与毛利结构预估：</strong>国内零售定价 ¥169 – ¥199（切入学生与白领“百元级创意桌面礼物”甜点带）；海外 Amazon 定价 $39.99 – $49.99（对齐计客现有海外礼品价格带，扣除 FBA、佣金与营销后保留健康毛利空间）。</li>
+        </ul>
+        <h4>3. 下一步 MVP 验证计划【待验证假设】</h4>
+        <ul>
+          <li><strong>【待验证假设】</strong><strong>原型与用户测试（1 周）：</strong>已使用 Vibe Coding 完成可交互网页 Demo，计划找 10–15 名备考学生/工位白领试玩，验证“专注奖励微益智”对 7 日留存的拉动以及 ¥169 定价接受度。</li>
+          <li><strong>【待验证假设】</strong><strong>手板与光学验证（2–3 周）：</strong>重点验证顶部大拍键行程、旋钮棘轮阻尼手感，以及点阵屏表面防眩光漫反射处理（避免重演强光反光问题）。</li>
+        </ul>
+      </section>
+    </article>
   </main>
 
   <script>
